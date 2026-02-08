@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Flowers</title> 
+  <style>
+   html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body {
+  background: #202730;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* Remove margin: 100; */
+}
+body, html {
+    margin: 0; padding: 0; height: 100%;
+    background: linear-gradient(to bottom, #010112, #11111c);
+    overflow: hidden;
+  } .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation-name: twinkle;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+  }
+
+    .flowers-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 450px; /* or adjust as needed for stem length */
+      gap: 300px; /* reduced gap for closer spacing */
+      pointer-events: none; /* optional: so it doesn't block clicks */
+    }
+    .flower {
+      position: relative;
+      width: 200px;
+      height: 450px;
+      animation:float 4s ease-in-out infinite;;
+    }
+    .petal {
+      position: absolute;
+      width: 100px;
+      height: 80px;
+      background: rgb(251, 200, 217);
+      box-shadow: 10px 0 0 0 rgb(218, 156, 178) inset, 30px 0 0 0 rgb(236, 184, 201) inset;
+      border-radius: 100% 75% 100% 100%;
+      z-index: 2;
+      transform-origin: 45% 80%;
+      animation: spin 60s linear infinite;
+      left: 120px;
+      top: 150px;
+      /* Each petal will use its own --angle */
+      animation: spin 60s linear infinite;
+    }
+    .center {
+      position: absolute;
+      left: 110px;
+      top: 175px;
+      width: 85px;
+      height: 85px;
+      background: rgb(230, 207, 57);
+      border-radius: 100%;
+      z-index: 1;}
+       .center2 {
+      position: absolute;
+      left: 700px;
+      top: 150px;
+      width: 110px;
+      height: 116px;
+      background: rgb(255, 244, 170);
+      border-radius: 100%;
+      z-index: 1;
+    }
+    .stem {
+  position: absolute;
+  left: 165px;
+  top: 250px;
+  width: 16px;
+  height: 250px;
+  box-shadow: 20px 0 0 0 rgb(35, 57, 29) inset, 10px 0 0 0 #386230 inset;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+    @keyframes spin {
+      0%   { transform: rotate(var(--angle)) translateY(-40px) rotate(0deg); }
+  100% { transform: rotate(var(--angle)) translateY(-40px) rotate(360deg); }
+}
+  .bee {
+  position: fixed;
+  top: 120px; /* adjust for height */
+  left: -60px; /* start off screen */
+  width: 48px;
+  height: 32px;
+  z-index: 10;
+  background: rgb(255, 255, 0);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 10px 0 0 0 rgb(255, 255, 0) inset, 25px 0 0 0 #222 inset;
+  /* stripes */
+  animation: flybee 100s linear infinite;
+}
+.bee::before, .bee::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  top: -10px;
+}
+.bee::before {
+  left: 2px;
+  opacity: 0.7;
+  transform: rotate(-20deg);
+}
+.bee::after {
+  right: 2px;
+  opacity: 0.7;
+  transform: rotate(20deg);
+}
+@keyframes flybee {
+  0% {
+    left: -60px;
+    top: 120px;
+    }
+  10% { top: 100px; }
+  20% { top: 130px; }
+  30% { top: 110px; }
+  40% { top: 140px; }
+  50% { top: 120px; }
+  100% {
+    left: 100vw;
+    top: 120px;
+  }
+}
+.message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  font-size: 3em;
+  font-weight: bold;
+  color: #040301;
+  pointer-events: visibleFill; /* so the message doesn't block bee animation */
+}
+.grass-container {
+      position: fixed;
+      bottom: -20px;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      z-index: 0;
+      gap: 0;
+    }
+
+    .blade {
+      width: 500px;
+      height: 50px;
+      background-color: #011a01;
+      border-radius: 8px;
+      transform-origin: bottom center;
+      animation: sway 5.5s ease-in-out infinite;
+      margin: 0;
+    }
+
+    .blade:nth-child(odd) {
+      height: 50px;
+      background-color: #011e01;
+      animation-delay: 1s;
+    }
+
+    .blade:nth-child(even) {
+      animation-delay: 2s;
+    }
+
+    @keyframes sway {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(-5deg); }
+      50%  { transform: rotate(5deg); }
+      75%  { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="flowers-row">
+    <div class="flower">
+        <div class="stem"></div>
+      <div class="petal" style="--angle: 0deg;"></div>
+      <div class="petal" style="--angle: 60deg;"></div>
+      <div class="petal" style="--angle: 120deg;"></div>
+      <div class="petal" style="--angle: 180deg;"></div>
+      <div class="petal" style="--angle: 240deg;"></div>
+      <div class="petal" style="--angle: 300deg;"></div>
+      <div class="center"></div>
+    </div>
+    <div class="flower">
+         <div class="stem"></div>
+      <div class="petal" style="--angle: 0deg;"></div>
+      <div class="petal" style="--angle: 60deg;"></div>
+      <div class="petal" style="--angle: 120deg;"></div>
+      <div class="petal" style="--angle: 180deg;"></div>
+      <div class="petal" style="--angle: 240deg;"></div>
+      <div class="petal" style="--angle: 300deg;"></div>
+      <div class="center"></div>
+    </div>
+    <div class="flower">
+         <div class="stem"></div>
+      <div class="petal" style="--angle: 0deg;"></div>
+      <div class="petal" style="--angle: 60deg;"></div>
+      <div class="petal" style="--angle: 120deg;"></div>
+      <div class="petal" style="--angle: 180deg;"></div>
+      <div class="petal" style="--angle: 240deg;"></div>
+      <div class="petal" style="--angle: 300deg;"></div>
+      <div class="center"></div>
+    </div>
+  </div>
+<div class="bee"></div>
+<div class="center2">
+  <div class="message">.___.</div>
+</div>
+<div class="grass-container" id="grass"></div>
+    <script>
+  const grassContainer = document.getElementById('grass');
+  const totalBlades = 300; // adjust as needed
+
+  for (let i = 0; i < totalBlades; i++) {
+    const blade = document.createElement('div');
+    blade.className = 'blade';
+    if (i % 2 === 0) {
+      blade.style.animationDelay = '0.5s';
+    } else {
+      blade.style.height = '50px';
+      blade.style.backgroundColor = '#011a01';
+      blade.style.animationDelay = '0.5s';
+    }
+    grassContainer.appendChild(blade);
+  } 
+  const starCount = 500;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+
+    // Random position within viewport
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.left = Math.random() * 100 + 'vw';
+
+    // Random size between 1px and 3px
+    const size = 1 + Math.random() * 2;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+
+    // Random animation duration between 1.5s and 4s
+    star.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+
+    // Random animation delay so they twinkle out of sync
+    star.style.animationDelay = (Math.random() * 5) + 's';
+
+    document.body.appendChild(star);
+  }
+</script>
+  </script>
+</div>
+</body>
+</html> 
